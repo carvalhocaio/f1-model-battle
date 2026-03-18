@@ -1,9 +1,13 @@
+from __future__ import annotations
+
 from rich.console import Console
 from rich.markdown import Markdown
 from rich.panel import Panel
 from rich.rule import Rule
 from rich.table import Table
 from rich.text import Text
+
+from src.schemas import BattleResult
 
 console = Console()
 
@@ -23,40 +27,34 @@ def print_header(question_id: int, topic: str, question: str) -> None:
     console.print(Rule(style="dim"))
 
 
-def print_result(result: dict) -> None:
-    label = result["model_label"]
+def print_result(result: BattleResult) -> None:
+    label = result.model.label
 
-    if not result["success"]:
+    if not result.success:
         console.print()
         console.print(
             Panel(
-                f"[bold red]Error:[/bold red] {result['error']}",
+                f"[bold red]Error:[/bold red] {result.error}",
                 title=f"[bold]{label}[/bold]",
                 border_style="red",
             )
         )
         return
 
-    elapsed = result["elapsed"]
-    prompt_tokens = result["prompt_tokens"]
-    completion_tokens = result["completion_tokens"]
-    total_tokens = result["total_tokens"]
-    answer = result["answer"]
-
-    # Stats line
     stats = Text()
     stats.append("  Time: ", style="dim")
-    stats.append(f"{elapsed:.2f}s", style="bold cyan")
+    stats.append(f"{result.elapsed:.2f}s", style="bold cyan")
     stats.append("  |  Tokens: ", style="dim")
-    stats.append(f"{total_tokens}", style="bold cyan")
+    stats.append(f"{result.total_tokens}", style="bold cyan")
     stats.append(
-        f" ({prompt_tokens} prompt / {completion_tokens} completion)", style="dim"
+        f" ({result.prompt_tokens} prompt / {result.completion_tokens} completion)",
+        style="dim",
     )
 
     console.print()
     console.print(
         Panel(
-            Markdown(answer),
+            Markdown(result.answer),
             title=f"[bold cyan]{label}[/bold cyan]",
             border_style="cyan",
             padding=(1, 2),
@@ -66,8 +64,8 @@ def print_result(result: dict) -> None:
     console.print(Rule(style="dim"))
 
 
-def print_summary(results: list[dict]) -> None:
-    successful = [r for r in results if r["success"]]
+def print_summary(results: list[BattleResult]) -> None:
+    successful = [r for r in results if r.success]
 
     if not successful:
         console.print()
@@ -76,9 +74,9 @@ def print_summary(results: list[dict]) -> None:
         )
         return
 
-    fastest = min(successful, key=lambda r: r["elapsed"])
-    most_tokens = max(successful, key=lambda r: r["total_tokens"])
-    fewest_tokens = min(successful, key=lambda r: r["total_tokens"])
+    fastest = min(successful, key=lambda r: r.elapsed)
+    most_tokens = max(successful, key=lambda r: r.total_tokens)
+    fewest_tokens = min(successful, key=lambda r: r.total_tokens)
 
     table = Table(
         title="Battle Summary",
@@ -94,18 +92,18 @@ def print_summary(results: list[dict]) -> None:
 
     table.add_row(
         "Fastest response",
-        fastest["model_label"],
-        f"{fastest['elapsed']:.2f}s",
+        fastest.model.label,
+        f"{fastest.elapsed:.2f}s",
     )
     table.add_row(
         "Most verbose",
-        most_tokens["model_label"],
-        f"{most_tokens['total_tokens']} tokens",
+        most_tokens.model.label,
+        f"{most_tokens.total_tokens} tokens",
     )
     table.add_row(
         "Most concise",
-        fewest_tokens["model_label"],
-        f"{fewest_tokens['total_tokens']} tokens",
+        fewest_tokens.model.label,
+        f"{fewest_tokens.total_tokens} tokens",
     )
 
     console.print()
