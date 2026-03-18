@@ -1,7 +1,7 @@
 [project]
 name = "f1-model-battle"
 version = "0.1.0"
-description = "Add your description here"
+description = "Compare how different LLMs answer Formula 1 technical questions using the OpenRouter API"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
