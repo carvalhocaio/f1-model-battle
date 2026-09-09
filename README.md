@@ -1,8 +1,23 @@
 # F1 Model Battle
 
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![OpenRouter](https://img.shields.io/badge/OpenRouter-Unified%20LLM%20API-6467F2)](https://openrouter.ai/)
+[![Rich](https://img.shields.io/badge/Rich-Terminal%20UI-FAE042)](https://rich.readthedocs.io/)
+[![uv](https://img.shields.io/badge/managed%20with-uv-DE5FE9)](https://docs.astral.sh/uv/)
+
 Compare how different LLMs answer Formula 1 technical questions using the [OpenRouter](https://openrouter.ai/) unified API.
 
 Built as an extension of the learning project from [openrouter-api](https://github.com/carvalhocaio/openrouter-api), going beyond a single tutorial to explore the real value of OpenRouter: querying multiple models through one interface.
+
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [Models used](#models-used)
+- [Questions available](#questions-available)
+- [Project structure](#project-structure)
+- [Quick start](#quick-start)
+- [Dependencies](#dependencies)
+- [Reference](#reference)
 
 ## What It Does
 
